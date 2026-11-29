@@ -1,135 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPSECOND X1 | AI Voice Studio</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#090812;color:#fff;padding:20px}
-.box{max-width:720px;margin:0 auto;background:#151222;border:1px solid #3c295c;border-radius:16px;padding:20px}
-h1{font-size:28px;color:#c8a7ff;margin-bottom:8px}
-p{color:#bdb6ca;font-size:14px;margin-bottom:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-select,input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #442d6e;background:#0e0b19;color:#fff;font-size:14px}
-textarea{min-height:100px;margin-bottom:12px}
-button{padding:11px 18px;border-radius:10px;border:0;background:#8848eb;color:#fff;font-weight:700;cursor:pointer}
-button.sec{background:#231b38;border:1px solid #4b3178}
-.bar{height:4px;background:#261c3d;border-radius:99px;overflow:hidden;margin:10px 0}
-.bar span{display:block;height:100%;width:30%;background:#c8a7ff;transition:transform .3s}
-.status{font-size:13px;color:#d6beff;margin-top:8px}
-.hist{margin-top:14px;border-top:1px solid #2b1f45;padding-top:12px;font-size:13px;color:#cfc5e6}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Boost - Follower Simulator UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #333;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #6366f1;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .progress-box {
+      display: none;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      transition: width 0.3s ease;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      font-size: 14px;
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-  <h1>UPSECOND X1</h1>
-  <p>AI Voice Studio — Hindi &amp; English • Male &amp; Female</p>
 
-  <div class="row" id="authBox">
-    <input type="text" id="uName" placeholder="Your Name" style="flex:1;min-width:160px">
-    <input type="email" id="uEmail" placeholder="Your Email" style="flex:1;min-width:160px">
-    <button type="button" onclick="signIn()">Sign In</button>
+  <div class="card">
+    <span class="badge">UI DEMO / SIMULATOR</span>
+    <h1>Followers Booster</h1>
+    <p class="subtitle">Apna public username enter karein aur count select karein</p>
+
+    <div class="form-group">
+      <label for="username">Username (@ ke bina)</label>
+      <input type="text" id="username" placeholder="jaise: rahul_sharma" required />
+    </div>
+
+    <div class="form-group">
+      <label for="platform">Platform</label>
+      <select id="platform">
+        <option value="Instagram">Instagram</option>
+        <option value="YouTube">YouTube</option>
+        <option value="X (Twitter)">X (Twitter)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Followers Count</label>
+      <select id="amount">
+        <option value="500">500 Followers</option>
+        <option value="1,000">1,000 Followers</option>
+        <option value="5,000">5,000 Followers</option>
+        <option value="10,000">10,000 Followers</option>
+      </select>
+    </div>
+
+    <button id="startBtn" onclick="startSimulation()">Start Process</button>
+
+    <div class="progress-box" id="progressBox">
+      <div class="status-text" id="statusText">Connecting to server...</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox"></div>
+
+    <p class="disclaimer">Note: Yeh sirf ek frontend UI simulation / prank template hai. Koi real followers add nahi hote.</p>
   </div>
-  <div class="status" id="userStatus">Status: Sign in karke voice chalao</div>
 
-  <div class="bar"><span id="waveBar"></span></div>
+  <script>
+    function startSimulation() {
+      const username = document.getElementById('username').value.trim();
+      const platform = document.getElementById('platform').value;
+      const amount = document.getElementById('amount').value;
+      const btn = document.getElementById('startBtn');
+      const progressBox = document.getElementById('progressBox');
+      const progressFill = document.getElementById('progressFill');
+      const statusText = document.getElementById('statusText');
+      const resultBox = document.getElementById('resultBox');
 
-  <div class="row">
-    <select id="langSel" style="flex:1;min-width:140px">
-      <option value="ALL">Hindi + English</option>
-      <option value="HI">Hindi</option>
-      <option value="EN">English</option>
-    </select>
-    <select id="genSel" style="flex:1;min-width:140px">
-      <option value="FEMALE">Female Style</option>
-      <option value="MALE">Male Style</option>
-    </select>
-    <button type="button" class="sec" id="pwrBtn" onclick="togglePwr()">ON</button>
-  </div>
+      if (!username) {
+        alert('Kripya pehle username enter karein!');
+        return;
+      }
 
-  <textarea id="txt">Namaste! UPSECOND X1 Voice Studio ab chal raha hai.</textarea>
+      btn.disabled = true;
+      resultBox.style.display = 'none';
+      progressBox.style.display = 'block';
+      progressFill.style.width = '0%';
 
-  <div class="row">
-    <button type="button" onclick="speakNow()">Speak</button>
-    <button type="button" class="sec" onclick="stopNow()">Stop</button>
-  </div>
+      const steps = [
+        { pct: 25, text: `@${username} ka ${platform} profile check ho raha hai...` },
+        { pct: 55, text: `${amount} followers queue mein add kiye ja rahe hain...` },
+        { pct: 85, text: `Final verification complete ho raha hai...` },
+        { pct: 100, text: `Process Complete!` }
+      ];
 
-  <div class="status" id="vStatus">Ready</div>
-  <div class="hist" id="histBox">History: Khali</div>
-</div>
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < steps.length) {
+          progressFill.style.width = steps[i].pct + '%';
+          statusText.textContent = steps[i].text;
+          i++;
+        } else {
+          clearInterval(interval);
+          btn.disabled = false;
+          resultBox.style.display = 'block';
+          resultBox.innerHTML = `<strong>Demo Complete!</strong> @${username} (${platform}) ke liye <strong>${amount}</strong> followers ka simulation poora ho gaya hai.`;
+        }
+      }, 900);
+    }
+  </script>
 
-<script>
-let isOn = true;
-let hist = [];
-
-function getUser(){
-  try{return JSON.parse(localStorage.getItem('x1_user')||'null');}catch(e){return null;}
-}
-function showUser(){
-  const u = getUser();
-  document.getElementById('userStatus').textContent = u
-    ? ('Signed in: ' + u.name + ' (' + u.email + ')')
-    : 'Status: Sign in karke voice chalao';
-}
-function signIn(){
-  const n = document.getElementById('uName').value.trim();
-  const e = document.getElementById('uEmail').value.trim();
-  if(!n || !e){
-    document.getElementById('userStatus').textContent = 'Naam aur email dono likho.';
-    return;
-  }
-  localStorage.setItem('x1_user', JSON.stringify({name:n,email:e}));
-  showUser();
-}
-function togglePwr(){
-  isOn = !isOn;
-  document.getElementById('pwrBtn').textContent = isOn ? 'ON' : 'OFF';
-  if(!isOn) stopNow();
-  document.getElementById('vStatus').textContent = isOn ? 'Ready' : 'Studio OFF';
-}
-function setBar(active){
-  document.getElementById('waveBar').style.transform = active ? 'translateX(220%)' : 'translateX(0%)';
-}
-function speakNow(){
-  if(!isOn){document.getElementById('vStatus').textContent='Studio OFF hai.';return;}
-  if(!getUser()){document.getElementById('vStatus').textContent='Pehle Sign In karo.';return;}
-  const t = document.getElementById('txt').value.trim();
-  if(!t){document.getElementById('vStatus').textContent='Text likho.';return;}
-  if(!('speechSynthesis' in window)){document.getElementById('vStatus').textContent='Voice support nahi hai.';return;}
-
-  const lang = document.getElementById('langSel').value;
-  const gen = document.getElementById('genSel').value;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const pick = voices.find(v => {
-    const l = (v.lang||'').toLowerCase();
-    if(lang==='HI') return l.startsWith('hi');
-    if(lang==='EN') return l.startsWith('en');
-    return l.startsWith('hi') || l.startsWith('en');
-  }) || voices[0] || null;
-
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t);
-  if(pick){u.voice = pick; u.lang = pick.lang;}
-  else{u.lang = lang==='HI' ? 'hi-IN' : 'en-IN';}
-  u.pitch = gen==='MALE' ? 0.82 : 1.12;
-  u.rate = 0.98;
-  u.onstart = () => {setBar(true); document.getElementById('vStatus').textContent='Speaking...';};
-  u.onend = () => {setBar(false); document.getElementById('vStatus').textContent='Ready';};
-  u.onerror = () => {setBar(false); document.getElementById('vStatus').textContent='Awaaz nahi chali.';};
-
-  hist.unshift(t);
-  hist = hist.slice(0,3);
-  document.getElementById('histBox').textContent = 'History: ' + hist.join(' | ');
-  window.speechSynthesis.speak(u);
-}
-function stopNow(){
-  setBar(false);
-  if('speechSynthesis' in window){try{window.speechSynthesis.cancel();}catch(e){}}
-  document.getElementById('vStatus').textContent = 'Stopped';
-}
-showUser();
-if('speechSynthesis' in window){window.speechSynthesis.getVoices();}
-</script>
 </body>
 </html>
